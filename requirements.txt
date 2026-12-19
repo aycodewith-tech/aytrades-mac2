@@ -1,0 +1,11 @@
+# AYTRADES - ARIA for macOS - required packages
+requests>=2.28
+Pillow>=9.0
+
+# Optional: Vision OCR (read_screen) + the AXUIElement accessibility tree
+# (ui_dump / find_element / click_text).  Without it ui_dump reports that
+# pyobjc is missing; everything else keeps working.
+# pyobjc-framework-Vision>=9.0
+# pyobjc-framework-ApplicationServices>=9.0
+
+# NOTE: mouse/keyboard automation uses the `cliclick` CLI:  brew install cliclick
