@@ -721,7 +721,9 @@ async function openSettings() {
     <div style="font-size:10px;color:var(--dim);margin:-4px 0 6px">Voice only — on-screen answers are never shortened.</div>
     <div style="font-size:10px;color:var(--dim);margin-bottom:6px">${(SR ? '' : '⚠ Speech recognition unavailable in this browser. ') + (SS ? '' : '⚠ Speech synthesis unavailable.')}</div>
     <h4>API Keys</h4>`;
-  for (const p of [...Object.keys(providers), ...Object.keys(_cps)]) {
+  const _ovs = (s.provider_overrides || {});
+  const _cps = (s.custom_providers || {});
+  for (const p of [...new Set([...Object.keys(providers), ...Object.keys(_cps)])]) {
     html += `<label>${esc(p)}</label>
              <input type="password" id="key-${esc(p)}" value="${esc(keys[p] || '')}" placeholder="sk-...">`;
   }
@@ -730,9 +732,8 @@ async function openSettings() {
     default model or model list for any provider — or add your own provider. Leave a field
     blank to keep the built-in value. Changes apply immediately and survive restarts.</p>
     <div id="s-endpoints">`;
-  const _ovs = (s.provider_overrides || {});
-  const _cps = (s.custom_providers || {});
   for (const [pk, pv] of Object.entries(providers)) {
+    if (_cps[pk]) continue;                    // custom providers get their own row below
     const o = _ovs[pk] || {};
     html += `<div class="ep-row" data-provider="${esc(pk)}" style="border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px">
       <strong style="font-size:12px">${esc(pv.label || pk)} <span style="color:var(--dim);font-weight:400">(${esc(pk)})</span></strong>
